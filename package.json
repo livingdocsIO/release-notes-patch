@@ -18,15 +18,12 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/livingdocsIO/release-notes-patch.git"
+    "url": "git+https://github.com/livingdocsIO/release-notes-patch.git"
   },
   "devDependencies": {
     "tap": "^21.0.1"
   },
   "publishConfig": {
     "private": "true"
-  },
-  "release": {
-    "extends": "@livingdocs/semantic-release-presets/github-verify"
   }
 }
