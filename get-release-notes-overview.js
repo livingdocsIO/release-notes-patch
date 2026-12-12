@@ -1,4 +1,3 @@
-const _ = require('lodash')
 const getReleaseNote = require('./lib/get-release-note')
 const targetOwner = 'livingdocsIO'
 const targetRepo = 'documentation'
