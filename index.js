@@ -26,7 +26,8 @@ const targetRepo = 'documentation'
 module.exports = async ({token, owner, repo, sha, tag, test = false} = {}) => {
   const release = await getReleaseByCommit({owner, repo, sha, token, branches})
   if (!release) {
-    return `commit ${sha} not found in ${owner}/${repo} in the white listed release branches \n\r${branches.join('\n\r')}`
+    return `commit ${sha} not found in ${owner}/${repo} in the white listed release branches ` +
+      `\n\r${branches.join('\n\r')}`
   }
 
   // get release notes overview from documentation repo (data/releases.json)
@@ -40,9 +41,13 @@ module.exports = async ({token, owner, repo, sha, tag, test = false} = {}) => {
 
   let patchedReleaseNotes
   // patch release notes detail for upcoming release
-  if (release.branchName === 'master' || release.branchName === 'main') {
+  if (release.branchName === 'master' || release.branchName === 'main') {
     const pull = await getPullBySha({owner, repo, token, sha})
-    if (!pull) return `Release notes will not be extended, because no PR found for commit ${sha} in ${owner}/${repo}. \nThis happens when someone pushes to main without opening a PR.`
+    if (!pull) {
+      return 'Release notes will not be extended, because no PR found ' +
+        `for commit ${sha} in ${owner}/${repo}. ` +
+        '\nThis happens when someone pushes to main without opening a PR.'
+    }
     patchedReleaseNotes = addPatchToUpcomingReleaseNote({
       repo,
       releaseNote: originReleaseNote,
@@ -64,7 +69,8 @@ module.exports = async ({token, owner, repo, sha, tag, test = false} = {}) => {
 
   const patchedBase64ReleaseNotes = Buffer.from(patchedReleaseNotes).toString('base64')
 
-  const {patchedBase64ReleaseNotesOverview, releaseNotesOverviewSha, releaseNotesOverviewHtml} = await patchReleaseNotesOverview({token, repo, tag, release})
+  const {patchedBase64ReleaseNotesOverview, releaseNotesOverviewSha, releaseNotesOverviewHtml} =
+    await patchReleaseNotesOverview({token, repo, tag, release})
 
   if (test) return `TEST MODE: do not commit changes`
 
@@ -85,7 +91,8 @@ module.exports = async ({token, owner, repo, sha, tag, test = false} = {}) => {
     repo: targetRepo,
     token,
     path: 'data/releases.json',
-    message: `fix(${release.branchName}): update release notes overview for ${release.branchName} for ${repo} with tag ${tag}`,
+    message: `fix(${release.branchName}): update release notes overview ` +
+      `for ${release.branchName} for ${repo} with tag ${tag}`,
     content: patchedBase64ReleaseNotesOverview,
     sha: releaseNotesOverviewSha
   })

@@ -13,14 +13,23 @@ module.exports = async ({token, repo, tag, release} = {}) => {
 
   if (repo === 'livingdocs-editor') {
     patchedContent[release.branchName].editorVersion = tag
-    console.log(`\n\nUpdate Release Notes overview: Set '${release.branchName}#editorVersion' to ${tag}\n\n`)
+    console.log(
+      `\n\nUpdate Release Notes overview: Set '${release.branchName}#editorVersion' to ${tag}\n\n`
+    )
   }
   if (repo === 'livingdocs-server') {
     patchedContent[release.branchName].serverVersion = tag
-    console.log(`\n\nUpdate Release Notes overview: Set '${release.branchName}#serverVersion' to ${tag}\n\n`)
+    console.log(
+      `\n\nUpdate Release Notes overview: Set '${release.branchName}#serverVersion' to ${tag}\n\n`
+    )
   }
 
-  const patchedBase64ReleaseNotesOverview = Buffer.from(`${JSON.stringify(patchedContent, null, 2)}\n`).toString('base64')
+  const patchedBase64ReleaseNotesOverview =
+    Buffer.from(`${JSON.stringify(patchedContent, null, 2)}\n`).toString('base64')
 
-  return {patchedBase64ReleaseNotesOverview, releaseNotesOverviewSha: releaseNote.sha, releaseNotesOverviewHtml: releaseNote.html_url}
+  return {
+    patchedBase64ReleaseNotesOverview,
+    releaseNotesOverviewSha: releaseNote.sha,
+    releaseNotesOverviewHtml: releaseNote.html_url
+  }
 }
